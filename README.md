@@ -1,61 +1,48 @@
 # Enhanced Polyp Segmentation in Colonoscopy Images Using DeepLabV3+
 
-This repository contains the implementation of our project on **automatic polyp segmentation** for colonoscopy images. The work enhances the DeepLabV3+ framework with modern techniques including EfficientNet backbones, self-supervised pretraining, advanced loss functions, and ensemble learning to achieve state-of-the-art performance on the Kvasir-SEG dataset.
+This repository contains the implementation of our project on automatic polyp segmentation for colonoscopy images. The work enhances the DeepLabV3+ framework with modern techniques including EfficientNet backbones, self-supervised pretraining, advanced loss functions, and ensemble learning to achieve state-of-the-art performance on the Kvasir-SEG dataset.
 
-📄 The full methodology and results are described in [`Report.pdf`](./Report.pdf).
-
----
-
-## 🚀 Project Overview
-
-- **Objective**: Improve early colorectal cancer detection by enhancing polyp segmentation in colonoscopy images.  
-- **Framework**: Based on DeepLabV3+, extended with:
-  - **EfficientNet-B2 backbone** for efficient and accurate feature extraction.  
-  - **Squeeze-and-Excitation (SE) modules** for channel-wise attention.  
-  - **Stochastic activations** (ReLU, LeakyReLU, ELU, PReLU) for implicit regularization.  
-  - **ComboLoss** (Dice + BCE) to address class imbalance and stabilize training.  
-  - **Self-supervised pretraining (DINO)** on Hyper-Kvasir for domain-specific representations.  
-  - **Ensemble of models** to improve robustness and boundary precision.  
+The full methodology and results are described in [`Report.pdf`](./Report.pdf).
 
 ---
 
-## 📊 Results
+## Project Overview
 
-- **Dataset**: [Kvasir-SEG](https://datasets.simula.no/kvasir-seg/) (1,000 annotated colonoscopy images) with extensive augmentation (≈24,800 samples).  
-- **Pretraining**: [Hyper-Kvasir](https://datasets.simula.no/hyper-kvasir/) (unlabeled subset) for self-supervised learning with DINO.  
-- **Best Model Performance** on Kvasir-SEG test set:  
-  - **Dice Score**: 0.8916  
-  - **IoU**: 0.8253  
-  - **Precision**: 0.8961  
-  - **Recall**: 0.9096  
-
-Compared to baselines:  
-- Outperformed U-Net++, ColonSegNet, and UACANet.  
-- Slightly surpassed the transformer-based TransNetR in Dice, IoU, and recall.  
+The objective of this project is to improve early colorectal cancer detection by enhancing polyp segmentation in colonoscopy images. The framework is based on DeepLabV3+ and extended with several improvements. These include the use of an EfficientNet-B2 backbone for efficient and accurate feature extraction, Squeeze-and-Excitation (SE) modules for channel-wise attention, and stochastic activations (ReLU, LeakyReLU, ELU, PReLU) for implicit regularization. A hybrid loss function, ComboLoss (Dice + Binary Cross-Entropy), was employed to address class imbalance and stabilize training. In addition, self-supervised pretraining (DINO) was applied to the Hyper-Kvasir dataset to learn domain-specific representations, and an ensemble of models was used to improve robustness and boundary precision.
 
 ---
 
-## 📂 Repository Structure
+## Results
 
-- `ResNet_Backbone.ipynb` – Baseline experiments with DeepLabV3+ + ResNet50.  
-- `EfficientNet_Backbone.ipynb` – Improved backbone with EfficientNet-B2.  
-- `EfficientNet_Backbone_Dino.ipynb` – SSL pretraining with DINO + EfficientNet-B2.  
-- `Augmentations.ipynb` – Data augmentation experiments.  
-- `Report.pdf` – Full project report with methodology, results, and analysis.  
-- `.gitignore` – Ignore rules for local files.  
+The project was evaluated on the Kvasir-SEG dataset, which contains 1,000 annotated colonoscopy images. To mitigate the limited dataset size, extensive data augmentation was performed, producing approximately 24,800 training samples. For self-supervised pretraining, the unlabeled subset of the Hyper-Kvasir dataset was used within a DINO framework.  
+
+The best model achieved a Dice score of 0.8916 and an IoU of 0.8253, with precision of 0.8961 and recall of 0.9096. These results outperformed established CNN-based methods such as U-Net++ and ColonSegNet, and slightly surpassed the transformer-based TransNetR in Dice, IoU, and recall. Qualitative analysis further demonstrated improved segmentation boundaries and reliable detection of small or low-contrast polyps.
 
 ---
 
-## ⚙️ Installation & Requirements
+## Repository Structure
 
-- Python 3.8+  
-- Jupyter Notebook  
-- PyTorch >= 1.10  
-- torchvision  
-- timm  
-- numpy, pandas, matplotlib, seaborn, scikit-learn  
+- `ResNet_Backbone.ipynb`: Baseline experiments with DeepLabV3+ and a ResNet50 backbone.  
+- `EfficientNet_Backbone.ipynb`: Improved backbone with EfficientNet-B2.  
+- `EfficientNet_Backbone_Dino.ipynb`: Self-supervised pretraining with DINO applied to EfficientNet-B2.  
+- `Augmentations.ipynb`: Data augmentation experiments.  
+- `Report.pdf`: Full project report with methodology, results, and analysis.  
+- `.gitignore`: Ignore rules for local files.  
 
-Install dependencies:
+---
 
-```bash
-pip install torch torchvision timm numpy pandas matplotlib seaborn scikit-learn
+## Citation
+
+If you use this work, please cite our project report:
+
+Halimi, T., Dehghan, A., & Palizian, P. (2024). *Enhanced Polyp Segmentation in Colonoscopy Images Using DeepLabV3+*. Sharif University of Technology.
+
+---
+
+## Authors
+
+- Tina Halimi  
+- Armin Dehghan  
+- Parsa Palizian  
+
+Electrical Engineering Department, Sharif University of Technology
