@@ -27,15 +27,6 @@ The best model achieved a Dice score of 0.8916 and an IoU of 0.8253, with precis
 - `EfficientNet_Backbone_Dino.ipynb`: Self-supervised pretraining with DINO applied to EfficientNet-B2.  
 - `Augmentations.ipynb`: Data augmentation experiments.  
 - `Report.pdf`: Full project report with methodology, results, and analysis.  
-- `.gitignore`: Ignore rules for local files.  
-
----
-
-## Citation
-
-If you use this work, please cite our project report:
-
-Halimi, T., Dehghan, A., & Palizian, P. (2024). *Enhanced Polyp Segmentation in Colonoscopy Images Using DeepLabV3+*. Sharif University of Technology.
 
 ---
 
